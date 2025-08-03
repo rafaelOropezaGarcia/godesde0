@@ -385,12 +385,12 @@ class LaundryAPITester:
         print("\n=== Testing WebSocket Connection ===")
         
         try:
-            # Convert HTTP URL to WebSocket URL
-            ws_url = self.base_url.replace('https://', 'wss://').replace('http://', 'ws://') + '/ws'
+            # Convert HTTP URL to WebSocket URL - WebSocket is at root level, not /api
+            ws_url = self.base_url.replace('https://', 'wss://').replace('http://', 'ws://').replace('/api', '') + '/api/ws'
             
             async def test_ws():
                 try:
-                    async with websockets.connect(ws_url, timeout=10) as websocket:
+                    async with websockets.connect(ws_url) as websocket:
                         # Send ping
                         await websocket.send("ping")
                         
