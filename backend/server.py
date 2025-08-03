@@ -406,6 +406,10 @@ async def crear_producto(producto: Producto):
 @app.get("/api/productos")
 async def obtener_productos():
     productos = await db.database.productos.find().to_list(1000)
+    # Remove MongoDB ObjectId fields to avoid serialization issues
+    for producto in productos:
+        if '_id' in producto:
+            del producto['_id']
     return productos
 
 @app.put("/api/productos/{producto_id}")
