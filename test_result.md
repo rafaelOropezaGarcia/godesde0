@@ -107,87 +107,108 @@ user_problem_statement: "Crear una aplicación que me ayude a llevar el control 
 backend:
   - task: "API endpoints for ventas (sales) CRUD"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created FastAPI endpoints for POST /api/ventas and GET /api/ventas with MongoDB integration"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: All ventas CRUD operations working correctly. POST /api/ventas creates sales with product stock updates, GET /api/ventas retrieves sales history, GET /api/ventas/estadisticas provides daily/weekly/monthly statistics. Fixed MongoDB ObjectId serialization issue."
         
   - task: "API endpoints for gastos (expenses) CRUD"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created FastAPI endpoints for POST /api/gastos and GET /api/gastos with MongoDB integration"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: All gastos CRUD operations working correctly. POST /api/gastos creates expenses, GET /api/gastos retrieves expense history, GET /api/gastos/estadisticas provides daily/weekly/monthly totals. Background task for daily expense alerts functioning."
         
   - task: "API endpoints for productos (inventory) CRUD"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created FastAPI endpoints for productos including POST, GET, PUT with stock management"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: All productos CRUD operations working correctly. POST /api/productos creates products, GET /api/productos retrieves inventory, PUT /api/productos/{id} updates product details. Stock management integrated with sales."
         
   - task: "Weather API integration"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Integrated OpenWeatherMap API with geolocation support and mock fallback data"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Weather API integration working correctly. GET /api/clima returns weather data with fallback to mock data when external API unavailable. Tested with Mexico City coordinates (19.4326, -99.1332)."
         
   - task: "Stock recommendation engine based on weather"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created recommendation engine that adjusts stock suggestions based on weather conditions"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Stock recommendation engine working correctly. GET /api/recomendaciones generates weather-based stock recommendations with proper urgency levels and climate reasoning. Algorithm considers weather multipliers for different product categories."
         
   - task: "Real-time alerts system with WebSocket"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented WebSocket connection manager for real-time alerts for stock_bajo, gasto_elevado, nueva_venta"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Real-time alerts system fully functional. WebSocket connection at /api/ws working with ping/pong mechanism. Alert creation and broadcasting working for nueva_venta, stock_bajo, and gasto_elevado events. GET /api/alertas retrieves alerts, PUT /api/alertas/{id}/marcar-leida marks alerts as read."
         
   - task: "Dashboard API with statistics"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created comprehensive dashboard endpoint with sales, expenses, and profit statistics"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Dashboard API working perfectly. GET /api/dashboard returns comprehensive statistics including sales/expenses/profit for today/week/month, low stock product count, and pending alerts count. All calculations accurate."
 
 frontend:
   - task: "Mobile-responsive dashboard UI"
