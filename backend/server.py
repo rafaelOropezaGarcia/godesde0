@@ -447,6 +447,10 @@ async def obtener_recomendaciones(lat: float, lon: float):
 @app.get("/api/alertas")
 async def obtener_alertas(limit: int = 20):
     alertas = await db.database.alertas.find().sort("fecha", -1).limit(limit).to_list(limit)
+    # Remove MongoDB ObjectId fields to avoid serialization issues
+    for alerta in alertas:
+        if '_id' in alerta:
+            del alerta['_id']
     return alertas
 
 @app.put("/api/alertas/{alerta_id}/marcar-leida")
