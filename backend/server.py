@@ -320,6 +320,10 @@ async def crear_venta(venta: Venta, background_tasks: BackgroundTasks):
 @app.get("/api/ventas")
 async def obtener_ventas(limit: int = 50):
     ventas = await db.database.ventas.find().sort("fecha", -1).limit(limit).to_list(limit)
+    # Remove MongoDB ObjectId fields to avoid serialization issues
+    for venta in ventas:
+        if '_id' in venta:
+            del venta['_id']
     return ventas
 
 @app.get("/api/ventas/estadisticas")
