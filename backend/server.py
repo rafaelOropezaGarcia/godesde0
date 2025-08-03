@@ -375,6 +375,10 @@ async def crear_gasto(gasto: Gasto, background_tasks: BackgroundTasks):
 @app.get("/api/gastos")
 async def obtener_gastos(limit: int = 50):
     gastos = await db.database.gastos.find().sort("fecha", -1).limit(limit).to_list(limit)
+    # Remove MongoDB ObjectId fields to avoid serialization issues
+    for gasto in gastos:
+        if '_id' in gasto:
+            del gasto['_id']
     return gastos
 
 @app.get("/api/gastos/estadisticas")
